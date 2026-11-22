@@ -1,0 +1,68 @@
+:root {
+  /* Marka i tekst */
+  --pine: #153f36;              /* główny ciemny zielony: nagłówek, przyciski */
+  --pine-light: #22584d;
+  --pine-hover: #225c4d;        /* przycisk główny po najechaniu */
+  --ink: #244a42;               /* tekst podstawowy */
+  --muted: #64776e;             /* tekst pomocniczy */
+  --white: #ffffff;
+
+  /* Tła */
+  --cream: #fbf8f3;             /* tło strony */
+  --mint: #e8f3ed;
+  --mint-deep: #d4e8dc;
+  --peach: #f9e6d8;
+  --peach-deep: #f2b78a;
+  --peach-hover: #f7c69e;       /* przycisk brzoskwiniowy po najechaniu */
+  --sky: #ecf0f4;
+  --surface-soft: #f1f4ef;      /* stopka, kroki spaceru */
+  --surface-muted: #e9edea;     /* nieaktywny krok formularza / osi czasu */
+  --surface-disabled: #eef1ef;  /* niedostępny dzień lub godzina */
+  --surface-moderator: #f6f8f5; /* panel „Tylko do testów” */
+  --surface-unread: #f6fbf8;    /* nieprzeczytane powiadomienie */
+
+  /* Obramowania */
+  --line: #e2e8e2;              /* podstawowe linie i obramowania kart */
+  --border-input: #cfddd5;      /* pola formularzy, chipy, dni i godziny */
+  --border-mint: #c5dace;       /* obramowanie po najechaniu, nieprzeczytane */
+  --border-mint-soft: #cbded1;  /* pasek porównania */
+  --border-amount: #cddfd4;     /* przyciski kwot */
+  --border-dashed: #b9c6bf;     /* panel moderatora */
+
+  /* Tekst na jasnych tłach akcentowych */
+  --text-peach: #805032;        /* etykieta brzoskwiniowa */
+  --text-peach-deep: #7f4b32;   /* bieżący krok formularza / osi czasu */
+  --text-slate: #56666b;        /* etykieta szara */
+  --text-disabled: #75827c;     /* nieaktywny krok */
+  --text-disabled-soft: #8a9893;/* niedostępny dzień lub godzina */
+
+  /* Statusy */
+  --success: #2d8c75;           /* pasek postępu, ukończone kroki */
+  --progress-track: #e5eae6;
+  --warning: #9b5e3a;
+  --surface-alert: #fff0e5;     /* etykieta ostrzegawcza, ostrzeżenie na liście */
+  --surface-warning: #fff0e8;   /* komunikat ostrzegawczy */
+  --error: #a94444;
+  --surface-error: #fff0f0;     /* komunikat o błędzie, odrzucony etap */
+  --surface-error-strong: #ffeded; /* komunikat noscript */
+
+  /* Na ciemnym tle (nagłówek, sekcja hero) */
+  --on-dark-nav: #e2ece6;       /* linki nawigacji */
+  --on-dark-text: #dbeae2;      /* akapit w hero */
+  --on-dark-step: #e4f0e8;      /* kroki w hero */
+  --on-dark-accent: #f2bf9d;    /* nadtytuł w hero */
+  --on-dark-glow: rgba(255, 255, 255, .045);
+  --on-dark-surface: rgba(255, 255, 255, .09);
+  --on-dark-hover: rgba(255, 255, 255, .1);
+  --on-dark-border-soft: rgba(255, 255, 255, .12);
+  --on-dark-border: rgba(255, 255, 255, .14);
+  --on-dark-active: rgba(255, 255, 255, .17);
+  --on-dark-chip: rgba(255, 255, 255, .19);
+  --on-dark-outline: rgba(255, 255, 255, .28);
+  --peach-glow: rgba(242, 183, 138, .075);
+
+  /* Nakładki i cienie */
+  --backdrop: rgba(18, 45, 37, .58);       /* tło za oknem modalnym */
+  --shadow-color: rgba(26, 60, 48, .065);  /* cień kart */
+  --shadow-color-strong: rgba(17, 46, 38, .25); /* cień komunikatu toast */
+}
