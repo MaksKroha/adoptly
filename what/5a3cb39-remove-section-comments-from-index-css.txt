@@ -1,0 +1,16 @@
+Commit:  5a3cb39 "Remove section comments from index.css"
+Autor:   Sergiusz Żarski
+Data:    2026-11-29
+
+CO
+Usunięcie dwóch komentarzy sekcji z globalnego arkusza stylów.
+
+JAK
+- src/index.css: usunięte linie /* Header */ i /* Footer */.
+  Nazwy klas (.header, .footer) same mówią, której części strony dotyczą, więc komentarze były zbędne.
+- Komentarze w colors.css zostały, bo opisują, do czego służy każdy kolor.
+
+UŻYTE KOMENDY
+git add src/index.css
+git -c user.name="Sergiusz Żarski" -c user.email="sergiusz.zarski@student.uj.edu.pl" commit -m "Remove section comments from index.css"
+git push origin main     # wypchnięte razem z commitem a2c9d55
