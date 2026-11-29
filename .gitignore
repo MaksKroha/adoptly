@@ -1,0 +1,13 @@
+# Local notes (not shared)
+TEAM_GIT.md
+
+# Dependencies and build output
+node_modules/
+dist/
+
+# Environment and editor files
+.env
+.env.local
+.DS_Store
+.vscode/
+.idea/
