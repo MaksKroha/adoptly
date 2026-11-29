@@ -4,7 +4,9 @@ Adoptly is an interactive prototype of an animal adoption and fundraising site, 
 
 **Design in Figma:** https://www.figma.com/design/jCNggHM0AssDCPPb5KjD6H
 
-**Stack:** Vite + React + React Router. Shared demo state lives in a React store and is saved to `localStorage`, so it survives a page refresh. The "Reset dla kolejnego testu" button clears it between test participants.
+**Stack:** Vite + React + React Router.
+
+**Planned:** shared demo state saved to `localStorage`, so it survives a page refresh, and a "Reset dla kolejnego testu" button that clears it between test participants (see the work plan below).
 
 ## Getting started
 
@@ -14,6 +16,7 @@ Requires Node.js 20.19+ or 22.12+.
 npm install
 npm run dev      # dev server at http://localhost:5173
 npm run build    # production build in dist/
+npm run preview  # serve the production build at http://localhost:4173
 ```
 
 ## Project structure
