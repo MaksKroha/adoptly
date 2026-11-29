@@ -1,0 +1,50 @@
+Commit:  60ae3f3 "Add React + Vite boilerplate"
+Autor:   Maksym Krokhmaliuk
+Data:    2026-11-29
+
+CO
+Pusty projekt startowy aplikacji Adoptly: React + Vite + React Router.
+Każda ścieżka z projektu w Figmie ma własną stronę, która na razie pokazuje tylko tytuł.
+
+JAK
+- package.json: react, react-dom, react-router-dom; vite i @vitejs/plugin-react do uruchamiania i budowania.
+- index.html + vite.config.js: standardowa konfiguracja Vite, punkt wejścia src/main.jsx.
+- src/main.jsx: renderuje <App /> wewnątrz <BrowserRouter>, importuje colors.css i index.css.
+- src/App.jsx: Header, lista <Routes> ze wszystkimi stronami, Footer.
+- src/components/Header.jsx: logo + nawigacja (Zwierzęta, Zbiórki, Dopasowanie, Spacery, Moje konto).
+- src/components/Footer.jsx: krótka informacja o trybie demonstracyjnym.
+- src/pages/*.jsx: jeden 3-linijkowy komponent na ścieżkę (Home, Animals, AnimalProfile, Compare,
+  Matching, Fundraisers, Payment, Survey, Account, Notifications, Walks, NotFound).
+- src/index.css: podstawowy układ oraz style nagłówka i stopki oparte na zmiennych z colors.css.
+- public/paw.svg: logo i favicon, skopiowane ze starej strony.
+- .gitignore: node_modules, dist, pliki .env, foldery edytorów, lokalne notatki.
+
+UŻYTE KOMENDY
+# utworzenie folderów (colors.css zostaje w katalogu głównym), skopiowanie logo ze starej strony
+mkdir -p src/pages src/components public
+cp ../website/assets/paw.svg public/paw.svg
+
+# powyższe pliki zostały napisane ręcznie (uproszczony standardowy szablon Vite + React)
+
+# commit jako Maksym
+git add .gitignore index.html package.json vite.config.js public src
+git -c user.name="Maksym Krokhmaliuk" -c user.email="maksym.krokhmaliuk@student.uj.edu.pl" commit -m "Add React + Vite boilerplate"
+
+# push (zastępuje na GitHubie wcześniejszą wersję tego commita)
+git push --force-with-lease origin main
+
+JAK PRZETESTOWANO
+# Node.js 22 LTS zainstalowany w katalogu domowym (bez sudo)
+cd ~/.local
+curl -fsSLO https://nodejs.org/dist/v22.23.5/node-v22.23.5-linux-x64.tar.xz
+tar -xJf node-v22.23.5-linux-x64.tar.xz
+ln -sfn ~/.local/node-v22.23.5-linux-x64 ~/.local/node
+export PATH="$HOME/.local/node/bin:$PATH"
+
+# instalacja zależności, budowanie, uruchomienie
+npm install          # tworzy node_modules/ i package-lock.json
+npm run build        # OK: 56 modułów, zbudowane w ok. 2 s
+npm run dev          # http://localhost:5173
+
+Wynik: każda ścieżka zwraca stronę; /zwierzeta i nieistniejący adres sprawdzono w Chrome.
+Nagłówek, nawigacja (z podświetlonym aktywnym linkiem), tytuł strony, strona 404 i stopka wyświetlają się poprawnie.

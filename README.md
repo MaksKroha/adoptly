@@ -1,5 +1,114 @@
-# Adoptly – shared colors
+# Adoptly
 
-`colors.css` holds every color used by the Adoptly prototype (an animal adoption and fundraising site), defined as CSS variables on `:root`. Load it before your other stylesheets and use the variables, e.g. `color: var(--pine);`.
+Adoptly is an interactive prototype of an animal adoption and fundraising site, built for university usability testing. Everything runs in demo mode: there is no backend, and payments, applications, shelter decisions, walk bookings and notifications are all simulated in the browser.
 
 **Design in Figma:** https://www.figma.com/design/jCNggHM0AssDCPPb5KjD6H
+
+**Stack:** Vite + React + React Router. Shared demo state lives in a React store and is saved to `localStorage`, so it survives a page refresh. The "Reset dla kolejnego testu" button clears it between test participants.
+
+## Getting started
+
+Requires Node.js 20.19+ or 22.12+.
+
+```bash
+npm install
+npm run dev      # dev server at http://localhost:5173
+npm run build    # production build in dist/
+```
+
+## Project structure
+
+```
+colors.css          # color variables
+src/
+├── main.jsx        # entry point
+├── App.jsx         # routes
+├── index.css       # global styles
+├── components/     # Header, Footer
+└── pages/          # one file per route
+```
+
+Every page currently shows only its title. Replace it with the real screen.
+
+| Route | Section |
+|-------|---------|
+| `/` | Strona główna |
+| `/zwierzeta`, `/zwierzeta/:id`, `/porownanie` | Katalog, profil, porównanie |
+| `/dopasowanie` | Dopasowanie |
+| `/zbiorki`, `/zbiorki/:id/wplata` | Zbiórki i wpłata |
+| `/ankieta/:id` | Ankieta przedadopcyjna |
+| `/moje-konto`, `/powiadomienia` | Moje konto, powiadomienia |
+| `/spacery` | Spacery zapoznawcze |
+| any other | Nie znaleziono |
+
+## Team
+
+| # | Name | Area |
+|---|------|------|
+| 1 | Maksym Krokhmaliuk | Foundation, adoption application flow |
+| 2 | Sergiusz Żarski | Animals: catalog, comparison, profiles, matching |
+| 3 | Hubert Bzdyra | Fundraisers and payments, meet-and-greet walks |
+
+## Work plan
+
+The Figma file has 40 screens in 9 sections. Each section is owned by one person, who builds its routes, components and demo data. Screen numbers below match the frame names in Figma.
+
+### 1. Maksym Krokhmaliuk: foundation and the adoption application
+
+Maksym goes first, because the other two build on the foundation.
+
+**Foundation**
+- Set up the project: Vite + React + React Router, folder structure, and `colors.css` imported as the global token file.
+- App layout: header with navigation, footer with "Dane wyłącznie demonstracyjne" and "Reset dla kolejnego testu", breadcrumbs.
+- Shared UI components: `Button`, `Tag`, `Notice`, `Card`, `Stepper`, `FormField`, `Modal`, `Toast`, `EmptyState`.
+- Demo state store with `localStorage` persistence and a reset action. Each section owns its own part of the state (see "Shared rules").
+
+**Screens (14)**
+| Section | Frames |
+|---------|--------|
+| Ogólne | 01 Strona główna, 27 Nie znaleziono |
+| Ankieta przedadopcyjna | 17 Krok 1, 18 Krok 1 – błędy, 19 Krok 2, 20 Krok 3, 21 Krok 4 (podsumowanie), 22 Wysłano |
+| Moje konto | 23 Brak wniosku, 24 Aktywny wniosek, 43 Zaakceptowany + spacer, 44 Odrzucony |
+| Powiadomienia | 41 Powiadomienia, 42 Brak powiadomień |
+
+Also: the application status model (sent → under review → accepted / rejected), the "Symulacja decyzji schroniska" moderator panel, and notifications created when the status changes.
+
+### 2. Sergiusz Żarski: animals
+
+**Screens (13)**
+| Section | Frames |
+|---------|--------|
+| Katalog i porównanie | 08 Zwierzęta, 09 Wybrane dwa, 11 Brak wyników, 12 Porównanie, 13 Porównanie – brak wyboru |
+| Profil zwierzęcia | 14 Dostępne, 15 W trakcie badań, 16 Aktywny wniosek |
+| Dopasowanie | 28 Krok 1, 29 Krok 1 – błąd, 30 Krok 4, 31 Wyniki, 32 Wyniki + porównanie |
+
+Also: demo data for the animals (Reks, Maks, Luna, Nela) and their pictures, the `PetCard` component, catalog filters, the "pick two to compare" tray, and the matching score calculation. The profile's "Złóż wniosek" button links into Maksym's survey.
+
+### 3. Hubert Bzdyra: fundraisers and walks
+
+**Screens (14)**
+| Section | Frames |
+|---------|--------|
+| Zbiórki i wpłata | 02 Zbiórki, 03 Szczegóły zbiórki, 04 Wpłata – BLIK, 05 Wpłata – karta, 06 Inna kwota – błąd, 07 Potwierdzenie |
+| Spacery zapoznawcze | 33 Brak wniosku, 34 Oczekiwanie na decyzję, 35 Wniosek odrzucony, 36 Formularz, 37 Formularz wypełniony, 38 Potwierdzenie, 39 Rezerwacja, 40 Popup – odwołanie spaceru |
+
+Also: demo data for fundraisers, the simulated payment flow (amount buttons, BLIK and card forms with validation), the progress bar, and the walk calendar (day grid, time slots, booking and cancelling). The walks section reads the application status from Maksym's part of the store.
+
+## Order of work
+
+1. **Week 1:** Maksym sets up the foundation (project, layout, shared components, store). Meanwhile Sergiusz and Hubert prepare demo data and build their section components without wiring them to routes yet.
+2. **Week 2:** everyone builds their screens on their own branch.
+3. **Week 3:** connect the cross-section flows: profile → survey → Moje konto → walks → notifications. Then test the whole flow, including reset.
+
+## Shared rules
+
+- **Branches:** one branch per feature, named `<name>/<feature>`, e.g. `sergiusz/catalog` or `hubert/payment`. Merge into `main` through a pull request reviewed by one of the other two.
+- **Commits:** short messages in the imperative, e.g. `Add BLIK payment form`.
+- **State ownership:** each person writes only to their own part of the store: `application` and `notifications` (Maksym), `comparison` and `matching` (Sergiusz), `donations` and `walks` (Hubert). Read other parts freely. Every part must be cleared by the reset action.
+- **Styling:** use the variables from `colors.css`, never raw hex values. Use the shared UI components before writing new ones.
+- **Language:** all user-facing copy is in Polish. Mark simulated actions as demo mode ("tryb demonstracyjny"), as the Figma screens do.
+- **Layout:** desktop first (Figma frames are 1440 px wide), but every screen must still work at phone width.
+
+## Colors
+
+`colors.css` holds every color used in the prototype, defined as CSS variables on `:root`. It is imported once in `main.jsx`, so every component can use the variables, e.g. `color: var(--pine);`.
