@@ -12,6 +12,7 @@ import Account from './pages/Account'
 import Notifications from './pages/Notifications'
 import Walks from './pages/Walks'
 import NotFound from './pages/NotFound'
+import Playground from './pages/Playground'
 
 export default function App() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="/moje-konto" element={<Account />} />
           <Route path="/powiadomienia" element={<Notifications />} />
           <Route path="/spacery" element={<Walks />} />
+          <Route path="/playground" element={<Playground />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

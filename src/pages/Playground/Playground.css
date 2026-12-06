@@ -1,0 +1,66 @@
+.playground-section {
+  display: grid;
+  gap: 16px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+
+.playground-section h2 {
+  margin: 0;
+}
+
+.playground-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.playground-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.playground-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  align-items: start;
+  gap: 24px;
+}
+
+.playground-columns-4,
+.playground-columns-5 {
+  display: grid;
+  gap: 10px;
+}
+
+.playground-columns-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.playground-columns-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.playground-image {
+  height: 150px;
+  background: var(--mint);
+}
+
+.playground-flush-text {
+  margin: 0;
+  padding: 20px;
+}
+
+.playground-group-title {
+  margin: 48px 0 0;
+  padding-top: 28px;
+  border-top: 3px solid var(--pine);
+}
+
+.playground-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  align-items: start;
+  gap: 17px;
+}
