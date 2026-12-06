@@ -28,7 +28,10 @@ src/
 ├── App.jsx         # routes
 ├── index.css       # global styles
 ├── components/     # Header, Footer
-└── pages/          # one file per route
+└── pages/          # one folder per route, e.g. Account/
+    └── Account/
+        ├── Account.jsx   # the page component
+        └── index.js      # re-export, so App.jsx imports './pages/Account'
 ```
 
 Every page currently shows only its title. Replace it with the real screen.
