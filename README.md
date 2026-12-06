@@ -27,7 +27,9 @@ src/
 ├── main.jsx        # entry point
 ├── App.jsx         # routes
 ├── index.css       # global styles
-├── components/     # Header, Footer
+├── components/     # shared components, one folder each (Button/Button.jsx + Button.css)
+│   ├── complex/    # bigger components built from the shared ones (PetCard, FundraiserCard…)
+│   └── index.js    # import { Button, PetCard } from '../../components'
 └── pages/          # one folder per route, e.g. Account/
     └── Account/
         ├── Account.jsx   # the page component
@@ -55,6 +57,56 @@ Every page currently shows only its title. Replace it with the real screen.
 | 2 | Sergiusz Żarski | Animals: catalog, comparison, profiles, matching |
 | 3 | Hubert Bzdyra | Fundraisers and payments, meet-and-greet walks |
 
+## Components
+
+The shared components come from patterns that repeat across the Figma screens. Basic ones live in `src/components/`, and complex ones, built from the basic ones, live in `src/components/complex/`. All of them are shown at `/playground`.
+
+Each person owns the components their section uses most. There are 29, so the split is 10 / 10 / 9.
+
+### Maksym Krokhmaliuk (10)
+
+| Component | Type | Used for |
+|-----------|------|----------|
+| `Header` | basic | navigation on every screen, unread badge on "Moje konto" |
+| `Footer` | basic | "Dane wyłącznie demonstracyjne" and "Reset dla kolejnego testu" on every screen |
+| `Logo` | basic | paw icon and "adoptly." in the header and footer |
+| `PageHeader` | basic | breadcrumbs, title and description at the top of a page |
+| `FormField` | basic | label, input / select / textarea, hint and error |
+| `Checkbox` | basic | compare toggle, walk rules, notification settings |
+| `Steps` | basic | `tabs` (survey, matching), `timeline` (application), `cards` (walks) |
+| `FormCard` | complex | payment, survey, matching and walk forms with a footer of actions |
+| `TestPanel` | complex | "Tylko do testów" moderator panel |
+| `NotificationItem` | complex | one notification, read or unread |
+
+### Sergiusz Żarski (10)
+
+| Component | Type | Used for |
+|-----------|------|----------|
+| `Card` | basic | white box; `flush` for cards that start with an image |
+| `Tag` | basic | statuses and labels: mint, peach, gray, alert |
+| `InfoBox` | basic | mint or peach box with a title ("Po co te informacje?", "Co dalej?") |
+| `Notice` | basic | info, warning or error message with a left border |
+| `RadioChip` | basic | payment method, matching answers |
+| `MessageCard` | basic | empty states and confirmations |
+| `PetCard` | complex | animal card in the catalog and matching results |
+| `MatchDetails` | complex | matching score and the "Pasuje / Zwróć uwagę" lists |
+| `CompareTray` | complex | "pick two to compare" bar in the catalog and matching results |
+| `SummaryCard` | complex | animal profile info, fundraiser progress, walk summary |
+
+### Hubert Bzdyra (9)
+
+| Component | Type | Used for |
+|-----------|------|----------|
+| `Button` | basic | primary, secondary, peach; `small`, `full`, `to` for links |
+| `ChoiceButton` | basic | selectable buttons: amounts (`soft`), days, time slots, sorting |
+| `DetailRow` | basic | label and value row in summaries |
+| `ProgressBar` | basic | fundraiser progress bar |
+| `Modal` | basic | confirmation popup, e.g. cancelling a walk |
+| `FundraiserCard` | complex | fundraiser card in the list |
+| `FundraiserProgress` | complex | progress bar with "Zebrano / Cel · %" in the list, details and confirmation |
+| `ChoiceGroup` | complex | labelled grid of choice buttons: amounts, days, time slots |
+| `AnimalBox` | complex | the animal a walk is booked for |
+
 ## Work plan
 
 The Figma file has 40 screens in 9 sections. Each section is owned by one person, who builds its routes, components and demo data. Screen numbers below match the frame names in Figma.
@@ -66,7 +118,7 @@ Maksym goes first, because the other two build on the foundation.
 **Foundation**
 - Set up the project: Vite + React + React Router, folder structure, and `colors.css` imported as the global token file.
 - App layout: header with navigation, footer with "Dane wyłącznie demonstracyjne" and "Reset dla kolejnego testu", breadcrumbs.
-- Shared UI components: `Button`, `Tag`, `Notice`, `Card`, `Stepper`, `FormField`, `Modal`, `Toast`, `EmptyState`.
+- Shared UI components, split between all three of us (see "Components" above).
 - Demo state store with `localStorage` persistence and a reset action. Each section owns its own part of the state (see "Shared rules").
 
 **Screens (14)**
@@ -102,7 +154,7 @@ Also: demo data for fundraisers, the simulated payment flow (amount buttons, BLI
 
 ## Order of work
 
-1. **Week 1:** Maksym sets up the foundation (project, layout, shared components, store). Meanwhile Sergiusz and Hubert prepare demo data and build their section components without wiring them to routes yet.
+1. **Week 1:** Maksym sets up the foundation (project, layout, store). Everyone builds their shared components (see "Components"), and Sergiusz and Hubert prepare demo data.
 2. **Week 2:** everyone builds their screens on their own branch.
 3. **Week 3:** connect the cross-section flows: profile → survey → Moje konto → walks → notifications. Then test the whole flow, including reset.
 
