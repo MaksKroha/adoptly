@@ -1,0 +1,173 @@
+.steps {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps small {
+  display: block;
+}
+
+/* tabs */
+.steps-tabs {
+  gap: 8px;
+}
+
+.steps-tabs li {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: 9px;
+  background: var(--surface-muted);
+  color: var(--text-disabled);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.steps-tabs li.current {
+  background: var(--peach);
+  color: var(--text-peach-deep);
+}
+
+.steps-tabs li.done {
+  background: var(--mint-deep);
+  color: var(--pine);
+}
+
+/* timeline */
+.steps-timeline {
+  gap: 6px;
+}
+
+.steps-timeline li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.steps-timeline li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 17px;
+  left: calc(50% + 24px);
+  right: calc(-50% + 21px);
+  height: 2px;
+  background: var(--line);
+}
+
+.steps-timeline li.done::after {
+  background: var(--success);
+}
+
+.steps-timeline .steps-marker {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: var(--surface-muted);
+  color: var(--text-disabled);
+  font-weight: 800;
+}
+
+.steps-timeline .done .steps-marker {
+  background: var(--mint-deep);
+  color: var(--pine);
+}
+
+.steps-timeline .current .steps-marker {
+  border-color: var(--peach-deep);
+  background: var(--peach);
+  color: var(--text-peach-deep);
+}
+
+.steps-timeline .rejected .steps-marker {
+  border-color: var(--error);
+  background: var(--surface-error);
+  color: var(--error);
+}
+
+.steps-timeline strong {
+  color: var(--pine);
+  font-size: 0.84rem;
+}
+
+.steps-timeline small {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.steps-timeline .rejected strong,
+.steps-timeline .rejected small {
+  color: var(--error);
+}
+
+.steps-timeline .skipped {
+  opacity: 0.5;
+}
+
+.steps-timeline .skipped strong {
+  text-decoration: line-through;
+}
+
+/* cards */
+.steps-cards {
+  gap: 12px;
+}
+
+.steps-cards li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 15px;
+  background: var(--surface-soft);
+}
+
+.steps-cards li.current {
+  background: var(--peach);
+}
+
+.steps-cards li.done {
+  background: var(--mint);
+}
+
+.steps-cards .steps-marker {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--pine);
+  font-weight: 800;
+}
+
+.steps-cards strong {
+  color: var(--pine);
+}
+
+.steps-cards small {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 700px) {
+  .steps-timeline,
+  .steps-cards {
+    grid-auto-flow: row;
+  }
+
+  .steps-timeline li::after {
+    display: none;
+  }
+}
