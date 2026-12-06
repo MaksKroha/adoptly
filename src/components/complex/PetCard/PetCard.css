@@ -1,0 +1,42 @@
+.pet-card-image {
+  width: 100%;
+  aspect-ratio: 290 / 173;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+}
+
+.pet-card-body {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+}
+
+.pet-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.pet-card-head h3 {
+  margin: 0;
+  font-size: 1.24rem;
+  letter-spacing: -0.025em;
+}
+
+.pet-card-head a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pet-card-body > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.pet-card-compare {
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--mint);
+}

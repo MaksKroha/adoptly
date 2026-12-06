@@ -1,0 +1,36 @@
+.summary-card {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 26px;
+}
+
+.summary-card > * {
+  justify-self: stretch;
+}
+
+.summary-card > .tag {
+  justify-self: start;
+}
+
+.summary-card h2 {
+  margin: 0;
+  font-size: 1.55rem;
+  letter-spacing: -0.02em;
+}
+
+.summary-card > p {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.summary-card-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.summary-card .summary-card-note {
+  color: var(--muted);
+  font-size: 0.79rem;
+}

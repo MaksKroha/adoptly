@@ -1,0 +1,32 @@
+.compare-tray {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--border-mint-soft);
+  border-radius: 15px;
+  background: var(--mint);
+}
+
+.compare-tray strong {
+  font-size: 0.91rem;
+}
+
+.compare-tray p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.compare-tray-tags,
+.compare-tray-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.compare-tray-tags {
+  margin-top: 8px;
+}
