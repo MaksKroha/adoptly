@@ -1,0 +1,21 @@
+.radio-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid var(--border-input);
+  border-radius: 12px;
+  background: var(--white);
+  cursor: pointer;
+}
+
+.radio-chip:has(input:checked) {
+  border-color: var(--pine);
+  background: var(--mint);
+}
+
+.radio-chip input {
+  margin: 0;
+  accent-color: var(--pine);
+}

@@ -1,0 +1,21 @@
+.notice {
+  padding: 14px 17px;
+  border-left: 4px solid;
+  border-radius: 7px;
+  font-size: 0.94rem;
+}
+
+.notice-info {
+  background: var(--mint);
+  border-color: var(--pine-light);
+}
+
+.notice-warning {
+  background: var(--surface-warning);
+  border-color: var(--warning);
+}
+
+.notice-error {
+  background: var(--surface-error);
+  border-color: var(--error);
+}

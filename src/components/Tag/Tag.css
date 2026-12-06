@@ -1,0 +1,30 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 100px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.tag-mint {
+  background: var(--mint);
+  color: var(--pine);
+}
+
+.tag-peach {
+  background: var(--peach);
+  color: var(--text-peach);
+}
+
+.tag-gray {
+  background: var(--sky);
+  color: var(--text-slate);
+}
+
+.tag-alert {
+  background: var(--surface-alert);
+  color: var(--warning);
+}

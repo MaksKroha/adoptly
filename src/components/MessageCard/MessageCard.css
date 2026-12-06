@@ -1,0 +1,48 @@
+.message-card {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 14px;
+  padding: 44px 36px;
+  text-align: center;
+}
+
+.message-card h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+  letter-spacing: -0.02em;
+}
+
+.message-card p {
+  max-width: 480px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.message-card .info-box {
+  justify-self: stretch;
+  text-align: left;
+}
+
+.message-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--pine);
+  font-weight: 800;
+}
+
+.message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.message-card .message-note {
+  font-size: 0.79rem;
+}

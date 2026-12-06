@@ -1,0 +1,24 @@
+.info-box {
+  display: grid;
+  gap: 8px;
+  padding: 20px 22px;
+  border-radius: 15px;
+}
+
+.info-box-mint {
+  background: var(--mint);
+}
+
+.info-box-peach {
+  background: var(--peach);
+}
+
+.info-box h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.info-box p,
+.info-box ul {
+  margin: 0;
+}
