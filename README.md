@@ -169,4 +169,4 @@ Also: demo data for fundraisers, the simulated payment flow (amount buttons, BLI
 
 ## Colors
 
-`colors.css` holds every color used in the prototype, defined as CSS variables on `:root`. It is imported once in `main.jsx`, so every component can use the variables, e.g. `color: var(--pine);`.
+`colors.css`  holds every color used in the prototype, defined as CSS variables on `:root`. It is imported once in `main.jsx`, so every component can use the variables, e.g. `color: var(--pine);`.
