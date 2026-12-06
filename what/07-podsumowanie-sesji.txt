@@ -1,0 +1,22 @@
+Podsumowanie etapu: wspólne komponenty interfejsu
+
+Na podstawie projektu w Figmie zbudowaliśmy 29 komponentów React, które powtarzają się
+na wielu ekranach: 18 podstawowych i 11 złożonych (zbudowanych z podstawowych).
+Wszystkie można obejrzeć na stronie /playground.
+
+
+Maksym Krokhmaliuk – podstawy aplikacji, ankieta, konto, powiadomienia
+  - Analiza projektu w Figmie, lista komponentów, struktura folderów, README.
+  - Komponenty: Header, Footer, Logo, PageHeader, FormField, Checkbox, Steps,
+    FormCard, TestPanel, NotificationItem.
+
+Sergiusz Żarski – zwierzęta: katalog, profil, porównanie, dopasowanie
+  - Komponenty: Card, Tag, InfoBox, Notice, RadioChip, MessageCard,
+    PetCard, MatchDetails, CompareTray, SummaryCard.
+  - Ilustracje zwierząt z Figmy.
+
+Hubert Bzdyra – zbiórki, wpłaty, spacery
+  - Komponenty: Button, ChoiceButton, DetailRow, ProgressBar, Modal,
+    FundraiserCard, FundraiserProgress, ChoiceGroup, AnimalBox.
+  - Strona /playground z podglądem wszystkich komponentów.
+
