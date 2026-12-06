@@ -1,0 +1,12 @@
+.fundraiser-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.fundraiser-progress-labels strong {
+  color: var(--pine);
+}

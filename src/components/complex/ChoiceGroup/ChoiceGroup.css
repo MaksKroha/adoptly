@@ -1,0 +1,40 @@
+.choice-group {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice-group legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--pine);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.choice-group-required {
+  color: var(--error);
+}
+
+.choice-group-options {
+  display: grid;
+  gap: 10px;
+}
+
+.choice-group-hint,
+.choice-group-error {
+  margin: 0;
+  font-size: 0.79rem;
+}
+
+.choice-group-hint {
+  color: var(--muted);
+}
+
+.choice-group-error {
+  color: var(--error);
+  font-weight: 700;
+}

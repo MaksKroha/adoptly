@@ -1,0 +1,38 @@
+.animal-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--cream);
+}
+
+.animal-box img {
+  width: 74px;
+  height: 62px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.animal-box small,
+.animal-box strong {
+  display: block;
+  color: var(--pine);
+}
+
+.animal-box small {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.animal-box strong {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.animal-box p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.79rem;
+}
