@@ -1,0 +1,59 @@
+.notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 17px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.notification-unread {
+  border-color: var(--border-mint);
+  background: var(--surface-unread);
+}
+
+.notification-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--mint);
+  color: var(--pine);
+}
+
+.notification-body {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+}
+
+.notification-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.79rem;
+}
+
+.notification-body strong {
+  color: var(--pine);
+  font-size: 0.94rem;
+}
+
+.notification-body p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.notification-dot {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--peach-deep);
+}
