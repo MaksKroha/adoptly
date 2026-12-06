@@ -1,19 +1,21 @@
-import { Link, NavLink } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
+import Logo from '../Logo/Logo.jsx'
+import './Header.css'
 
-export default function Header() {
+export default function Header({ unread = 0 }) {
   return (
     <header className="header">
       <div className="container header-inner">
-        <Link to="/" className="logo">
-          <img src="/paw.svg" alt="" width="40" height="40" />
-          adoptly.
-        </Link>
-        <nav className="nav">
+        <Logo />
+        <nav className="nav" aria-label="Nawigacja główna">
           <NavLink to="/zwierzeta">Zwierzęta</NavLink>
           <NavLink to="/zbiorki">Zbiórki</NavLink>
           <NavLink to="/dopasowanie">Dopasowanie</NavLink>
           <NavLink to="/spacery">Spacery</NavLink>
-          <NavLink to="/moje-konto">Moje konto</NavLink>
+          <NavLink to="/moje-konto" className="nav-account">
+            Moje konto
+            {unread > 0 && <span className="nav-badge">{unread}</span>}
+          </NavLink>
         </nav>
       </div>
     </header>

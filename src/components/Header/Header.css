@@ -1,0 +1,51 @@
+.header {
+  background: var(--pine);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 0;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--on-dark-nav);
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav a:hover,
+.nav a.active {
+  background: var(--on-dark-active);
+  color: var(--white);
+}
+
+.nav .nav-account {
+  border-color: var(--on-dark-outline);
+}
+
+.nav-badge {
+  padding: 1px 8px;
+  border-radius: 100px;
+  background: var(--peach-deep);
+  color: var(--pine);
+  font-size: 0.76rem;
+  font-weight: 800;
+}

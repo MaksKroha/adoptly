@@ -1,6 +1,5 @@
 import { Routes, Route } from 'react-router-dom'
-import Header from './components/Header.jsx'
-import Footer from './components/Footer.jsx'
+import { Header, Footer } from './components'
 import Home from './pages/Home'
 import Animals from './pages/Animals'
 import AnimalProfile from './pages/AnimalProfile'
