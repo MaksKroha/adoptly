@@ -1,5 +1,7 @@
-import { Routes, Route } from 'react-router-dom'
-import { Header, Footer } from './components'
+import { useEffect, useState } from 'react'
+import { Routes, Route, useLocation, useNavigate } from 'react-router-dom'
+import { Button, Header, Footer, Modal } from './components'
+import { useStore } from './store.jsx'
 import Home from './pages/Home'
 import Animals from './pages/Animals'
 import AnimalProfile from './pages/AnimalProfile'
@@ -15,9 +17,22 @@ import NotFound from './pages/NotFound'
 import Playground from './pages/Playground'
 
 export default function App() {
+  const { notifications, reset } = useStore()
+  const [confirmReset, setConfirmReset] = useState(false)
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+
+  useEffect(() => window.scrollTo(0, 0), [pathname])
+
+  const resetDemo = () => {
+    reset()
+    setConfirmReset(false)
+    navigate('/')
+  }
+
   return (
     <>
-      <Header />
+      <Header unread={notifications.filter((n) => !n.read).length} />
       <main className="container">
         <Routes>
           <Route path="/" element={<Home />} />
@@ -35,7 +50,26 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <Footer />
+      <Footer onReset={() => setConfirmReset(true)} />
+      {confirmReset && (
+        <Modal
+          title="Zresetować stan prototypu?"
+          onClose={() => setConfirmReset(false)}
+          actions={
+            <>
+              <Button onClick={resetDemo}>Tak, wyczyść</Button>
+              <Button variant="secondary" onClick={() => setConfirmReset(false)}>
+                Anuluj
+              </Button>
+            </>
+          }
+        >
+          <p>
+            Usunięte zostaną demonstracyjne wpłaty, wniosek, rezerwacja spaceru, powiadomienia i odpowiedzi z
+            dopasowania. Dzięki temu następny uczestnik testu zacznie od początku.
+          </p>
+        </Modal>
+      )}
     </>
   )
 }
