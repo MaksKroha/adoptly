@@ -1,0 +1,21 @@
+.catalog {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+
+.filters {
+  padding: 22px;
+}
+
+.filters-title {
+  margin: 0;
+  font-size: 1.24rem;
+}
+
+@media (max-width: 780px) {
+  .catalog {
+    grid-template-columns: 1fr;
+  }
+}
