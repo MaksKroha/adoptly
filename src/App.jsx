@@ -9,6 +9,7 @@ import Compare from './pages/Compare'
 import Matching from './pages/Matching'
 import MatchResults from './pages/MatchResults'
 import Fundraisers from './pages/Fundraisers'
+import Fundraiser from './pages/Fundraiser'
 import Payment from './pages/Payment'
 import Survey from './pages/Survey'
 import Account from './pages/Account'
@@ -43,6 +44,7 @@ export default function App() {
           <Route path="/dopasowanie" element={<Matching />} />
           <Route path="/dopasowanie/wyniki" element={<MatchResults />} />
           <Route path="/zbiorki" element={<Fundraisers />} />
+          <Route path="/zbiorki/:id" element={<Fundraiser />} />
           <Route path="/zbiorki/:id/wplata" element={<Payment />} />
           <Route path="/ankieta/:id" element={<Survey />} />
           <Route path="/moje-konto" element={<Account />} />

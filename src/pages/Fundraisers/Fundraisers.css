@@ -1,0 +1,12 @@
+.toolbar {
+  gap: 20px;
+  padding: 18px;
+}
+
+.toolbar .muted {
+  font-size: 0.87rem;
+}
+
+.toolbar .field {
+  min-width: 155px;
+}

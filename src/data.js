@@ -27,10 +27,30 @@ export const animals = [
   },
 ]
 
+export const fundraisers = [
+  {
+    id: 'reks', animalId: 'reks', title: 'Leczenie Reksa', image: '/animals/reks.png', species: 'pies', urgent: true,
+    description: 'Wsparcie leczenia i rehabilitacji Reksa po zabiegu.', goal: 20000, collected: 12450,
+  },
+  {
+    id: 'nela', animalId: 'nela', title: 'Opieka weterynaryjna Neli', image: '/animals/nela.png', species: 'kot', urgent: false,
+    description: 'Badania kontrolne oraz niezbędne leczenie Neli.', goal: 9000, collected: 6300,
+  },
+  {
+    id: 'maks', animalId: 'maks', title: 'Diagnostyka Maksa', image: '/animals/maks.png', species: 'pies', urgent: true,
+    description: 'Sfinansowanie badań i konsultacji weterynaryjnych.', goal: 11000, collected: 2700,
+  },
+]
+
 export const findAnimal = (id) => animals.find((animal) => animal.id === id)
+export const findFundraiser = (id) => fundraisers.find((fundraiser) => fundraiser.id === id)
 
 // Animals
 export const sizeLabel = { maly: 'Mały', sredni: 'Średni', duzy: 'Duży' }
 export const yesNo = (value) => (value === 'tak' ? 'Tak' : 'Nie')
 export const petMeta = (a) => `${a.species === 'kot' ? 'Kot' : 'Pies'} · ${sizeLabel[a.size]} · ${a.age}`
 export const animalTone = (a) => (a.available ? 'mint' : 'alert')
+
+// Fundraisers: demo donations from the store are added to the starting amount
+export const money = (value) => `${value.toLocaleString('pl-PL')} zł`
+export const collected = (fundraiser, donations) => fundraiser.collected + (donations[fundraiser.id] || 0)
