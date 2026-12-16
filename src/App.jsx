@@ -7,6 +7,7 @@ import Animals from './pages/Animals'
 import AnimalProfile from './pages/AnimalProfile'
 import Compare from './pages/Compare'
 import Matching from './pages/Matching'
+import MatchResults from './pages/MatchResults'
 import Fundraisers from './pages/Fundraisers'
 import Payment from './pages/Payment'
 import Survey from './pages/Survey'
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="/zwierzeta/:id" element={<AnimalProfile />} />
           <Route path="/porownanie" element={<Compare />} />
           <Route path="/dopasowanie" element={<Matching />} />
+          <Route path="/dopasowanie/wyniki" element={<MatchResults />} />
           <Route path="/zbiorki" element={<Fundraisers />} />
           <Route path="/zbiorki/:id/wplata" element={<Payment />} />
           <Route path="/ankieta/:id" element={<Survey />} />
