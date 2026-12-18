@@ -1,0 +1,43 @@
+.walk-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: 22px;
+}
+
+.walk-summary {
+  position: sticky;
+  top: 20px;
+  padding: 22px;
+}
+
+.walk-summary h3 {
+  margin: 0 0 4px;
+}
+
+.walk-summary .muted {
+  margin-top: 12px;
+  font-size: 0.79rem;
+}
+
+.walk-people {
+  max-width: 260px;
+}
+
+.walk-rules {
+  color: var(--pine);
+}
+
+@media (max-width: 900px) {
+  .walk-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .walk-summary {
+    position: static;
+  }
+
+  .walk-layout .choice-group-options {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}

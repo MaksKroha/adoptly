@@ -61,3 +61,12 @@ export const shortDate = (date) => format(date, { day: 'numeric', month: 'short'
 export const longDate = (date) => format(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
 export const dateTime = (date) =>
   format(date, { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+
+// Walks
+export const walkRows = (walk) => [
+  ['Zwierzę', walk.animalName],
+  ['Dzień', longDate(walk.date)],
+  ['Godzina', walk.time],
+  ['Liczba osób', `${walk.people} ${walk.people === 1 ? 'osoba' : 'osoby'}`],
+  ['Miejsce', 'Schronisko Adoptly – adres przykładowy'],
+]
