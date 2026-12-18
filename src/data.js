@@ -54,3 +54,10 @@ export const animalTone = (a) => (a.available ? 'mint' : 'alert')
 // Fundraisers: demo donations from the store are added to the starting amount
 export const money = (value) => `${value.toLocaleString('pl-PL')} zł`
 export const collected = (fundraiser, donations) => fundraiser.collected + (donations[fundraiser.id] || 0)
+
+// Dates: walk days are stored as Date.toDateString(), e.g. "Tue Nov 24 2026"
+const format = (date, options) => new Intl.DateTimeFormat('pl-PL', options).format(new Date(date))
+export const shortDate = (date) => format(date, { day: 'numeric', month: 'short' })
+export const longDate = (date) => format(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+export const dateTime = (date) =>
+  format(date, { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })
