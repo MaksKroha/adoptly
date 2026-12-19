@@ -1,0 +1,31 @@
+.notifications {
+  gap: 10px;
+  padding: 22px;
+}
+
+.notification-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.notification-link:hover .notification {
+  background: var(--cream);
+}
+
+.notifications-empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 30px 10px;
+  text-align: center;
+}
+
+.notifications-empty h2 {
+  margin: 0;
+}
+
+.notifications-settings-title {
+  margin: 0;
+  font-size: clamp(1.8rem, 2.6vw, 2.34rem);
+  letter-spacing: -0.025em;
+}
