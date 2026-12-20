@@ -6,7 +6,7 @@ Adoptly is an interactive prototype of an animal adoption and fundraising site, 
 
 **Stack:** Vite + React + React Router.
 
-**Planned:** shared demo state saved to `localStorage`, so it survives a page refresh, and a "Reset dla kolejnego testu" button that clears it between test participants (see the work plan below).
+Shared demo state is saved to `localStorage`, so it survives a page refresh. The "Reset dla kolejnego testu" button in the footer clears it between test participants.
 
 ## Getting started
 
@@ -25,8 +25,10 @@ npm run preview  # serve the production build at http://localhost:4173
 colors.css          # color variables
 src/
 ├── main.jsx        # entry point
-├── App.jsx         # routes
-├── index.css       # global styles
+├── App.jsx         # routes, header badge, reset popup
+├── store.jsx       # shared demo state (useStore), saved to localStorage
+├── data.js         # demo animals and fundraisers, formatting helpers
+├── index.css       # global styles and layout helpers (.stack, .row, .grid-3, .narrow…)
 ├── components/     # shared components, one folder each (Button/Button.jsx + Button.css)
 │   ├── complex/    # bigger components built from the shared ones (PetCard, FundraiserCard…)
 │   └── index.js    # import { Button, PetCard } from '../../components'
@@ -36,14 +38,14 @@ src/
         └── index.js      # re-export, so App.jsx imports './pages/Account'
 ```
 
-Every page currently shows only its title. Replace it with the real screen.
+Every screen from Figma is built from the shared components. Confirmations (payment, survey, walk) are shown in place on the same route.
 
 | Route | Section |
 |-------|---------|
 | `/` | Strona główna |
 | `/zwierzeta`, `/zwierzeta/:id`, `/porownanie` | Katalog, profil, porównanie |
-| `/dopasowanie` | Dopasowanie |
-| `/zbiorki`, `/zbiorki/:id/wplata` | Zbiórki i wpłata |
+| `/dopasowanie`, `/dopasowanie/wyniki` | Dopasowanie i wyniki |
+| `/zbiorki`, `/zbiorki/:id`, `/zbiorki/:id/wplata` | Zbiórki, szczegóły i wpłata |
 | `/ankieta/:id` | Ankieta przedadopcyjna |
 | `/moje-konto`, `/powiadomienia` | Moje konto, powiadomienia |
 | `/spacery` | Spacery zapoznawcze |
