@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 import { Button, Notice, PageHeader, SummaryCard } from '../../components'
 import { animalTone, findAnimal, sizeLabel, yesNo } from '../../data.js'
@@ -6,8 +7,15 @@ import NotFound from '../NotFound'
 
 export default function AnimalProfile() {
   const { id } = useParams()
-  const { application } = useStore()
+  const { application, addRecentlyViewed } = useStore()
   const animal = findAnimal(id)
+
+  useEffect(() => {
+    if (animal?.id) {
+      addRecentlyViewed(animal.id)
+    }
+  }, [animal?.id])
+
   if (!animal) return <NotFound />
 
   // A rejected application does not block a new one

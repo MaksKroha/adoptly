@@ -14,6 +14,7 @@ const initialState = {
   walk: null, // { animalId, animalName, date, time, people }
   comparison: [], // ids of up to two animals
   matching: null, // answers from the matching wizard
+  recentlyViewed: [], // ids of up to 4 recently viewed animals
 }
 
 function load() {
@@ -52,10 +53,19 @@ export function StoreProvider({ children }) {
       comparison: s.comparison.includes(id) ? s.comparison.filter((x) => x !== id) : [...s.comparison, id],
     }))
 
+  const addRecentlyViewed = (id) =>
+    update((s) => {
+      const current = s.recentlyViewed || []
+      if (current[0] === id) return {}
+      return {
+        recentlyViewed: [id, ...current.filter((x) => x !== id)].slice(0, 4),
+      }
+    })
+
   const reset = () => setState(initialState)
 
   return (
-    <StoreContext.Provider value={{ ...state, update, notify, toggleCompare, reset }}>
+    <StoreContext.Provider value={{ ...state, update, notify, toggleCompare, addRecentlyViewed, reset }}>
       {children}
     </StoreContext.Provider>
   )

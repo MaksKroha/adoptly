@@ -1,4 +1,6 @@
 import { Button, Card, InfoBox, Tag } from '../../components'
+import { findAnimal } from '../../data.js'
+import { useStore } from '../../store.jsx'
 import './Home.css'
 
 const steps = [
@@ -8,26 +10,10 @@ const steps = [
   'Wysłać ankietę i umówić spacer zapoznawczy',
 ]
 
-const tasks = [
-  {
-    icon: '♡', peach: true, title: 'Wsparcie leczenia', to: '/zbiorki', action: 'Otwórz zbiórki',
-    text: 'Wybierz zbiórkę, wskaż kwotę i przejdź przez symulację wpłaty z potwierdzeniem.',
-  },
-  {
-    icon: '✦', title: 'Dopasowanie', to: '/dopasowanie', action: 'Rozpocznij dopasowanie',
-    text: 'Odpowiedz na cztery krótkie pytania i zobacz, które zwierzęta najlepiej pasują do Twojego domu.',
-  },
-  {
-    icon: '▦', title: 'Porównanie zwierząt', to: '/zwierzeta', action: 'Otwórz katalog',
-    text: 'Przeglądaj katalog, filtruj wyniki i porównaj dwie wybrane kandydatury.',
-  },
-  {
-    icon: '✎', peach: true, title: 'Ankieta adopcyjna', to: '/zwierzeta/reks', action: 'Przejdź do profilu Reksa',
-    text: 'Otwórz profil dostępnego zwierzęcia i przejdź przez formularz krok po kroku.',
-  },
-]
-
 export default function Home() {
+  const { recentlyViewed } = useStore()
+  const viewedAnimals = (recentlyViewed || []).map((id) => findAnimal(id)).filter(Boolean)
+
   return (
     <>
       <section className="hero">
@@ -65,24 +51,38 @@ export default function Home() {
       <section className="stack home-tasks">
         <div className="row-between">
           <div>
-            <p className="eyebrow">Cztery kluczowe możliwości</p>
-            <h2 className="home-title">Pierwsza wersja Adoptly</h2>
+            <p className="eyebrow">Twoja historia przeglądania</p>
+            <h2 className="home-title">Ostatnio przeglądane zwierzęta</h2>
           </div>
-          <Tag>Prototyp do testów</Tag>
+          <Tag>{viewedAnimals.length > 0 ? `Historia: ${viewedAnimals.length}` : 'Brak historii'}</Tag>
         </div>
-        <div className="home-grid">
-          {tasks.map((task, i) => (
-            <Card key={task.title} className="task-card">
-              <span className={task.peach ? 'task-icon task-icon-peach' : 'task-icon'}>{task.icon}</span>
-              <small>ZADANIE 0{i + 1}</small>
-              <h3>{task.title}</h3>
-              <p>{task.text}</p>
-              <Button to={task.to} variant="secondary" full>
-                {task.action}
-              </Button>
-            </Card>
-          ))}
-        </div>
+
+        {viewedAnimals.length === 0 ? (
+          <Card className="task-card">
+            <h3>Nie przeglądałeś jeszcze żadnych profili</h3>
+            <p>Otwórz katalog i kliknij wybranego zwierzaka, aby szybko wrócić do niego ze strony głównej.</p>
+            <Button to="/zwierzeta" variant="secondary">Przejdź do katalogu</Button>
+          </Card>
+        ) : (
+          <div className="home-grid">
+            {viewedAnimals.map((animal, i) => (
+              <Card key={animal.id} className="task-card">
+                <img
+                  src={animal.image}
+                  alt={`Ilustracja zwierzęcia ${animal.name}`}
+                  style={{ width: '100%', height: '140px', objectFit: 'cover', borderRadius: '10px' }}
+                />
+                <small>OSTATNIO 0{i + 1}</small>
+                <h3>{animal.name}</h3>
+                <p>{animal.age} · {animal.status}</p>
+                <Button to={`/zwierzeta/${animal.id}`} variant="secondary" full>
+                  Zobacz profil
+                </Button>
+              </Card>
+            ))}
+          </div>
+        )}
+
         <InfoBox>
           <p>
             <strong>Etap projektu:</strong> to interaktywny prototyp niskiej wierności. Płatności, wysyłka ankiety,
