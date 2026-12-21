@@ -8,6 +8,7 @@ export const statusTone = { [STATUS.pending]: 'peach', [STATUS.accepted]: 'mint'
 
 const initialState = {
   application: null, // { number, animalId, animalName, name, email, notifyCalendar, submittedAt, status }
+  lastSurvey: null, // saved copy of the last submitted survey form so it can be restored
   notifications: [], // { id, type, icon, title, body, link, date, read, email }
   settings: { email: false, application: true, walk: true, payment: true },
   donations: {}, // { fundraiserId: total demo amount }

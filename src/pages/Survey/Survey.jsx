@@ -36,7 +36,7 @@ function validate(step, f) {
 
 export default function Survey() {
   const { id } = useParams()
-  const { application, update, notify } = useStore()
+  const { application, lastSurvey, update, notify } = useStore()
   const [step, setStep] = useState(0)
   const [form, setForm] = useState(emptyForm)
   const [errors, setErrors] = useState({})
@@ -65,6 +65,12 @@ export default function Survey() {
               <DetailRow label="Status">{application.status}</DetailRow>
             </div>
           </InfoBox>
+          <InfoBox title="Na przyszłość">
+            <p>
+              Twoje odpowiedzi zostały lokalnie zapamiętane. Gdybyś kiedyś musiał wypełnić ankietę ponownie, możesz
+              przywrócić je jednym kliknięciem na pierwszym etapie formularza.
+            </p>
+          </InfoBox>
         </MessageCard>
       </div>
     )
@@ -73,7 +79,11 @@ export default function Survey() {
   if (!animal.available || (application && application.status !== STATUS.rejected)) {
     return (
       <div className="narrow">
-        {animal.available ? (
+        {animal.adopted ? (
+          <MessageCard title="Zwierzę zostało już adoptowane" actions={<Button to="/zwierzeta">Wróć do katalogu</Button>}>
+            <p>{animal.name} znalazł już nowy dom i ankieta nie jest już aktywna.</p>
+          </MessageCard>
+        ) : animal.available ? (
           <MessageCard title="Masz już aktywny wniosek" actions={<Button to="/moje-konto">Przejdź do mojego konta</Button>}>
             <p>
               W obecnym procesie można mieć jeden aktywny wniosek adopcyjny. Sprawdź jego status w swoim panelu.
@@ -91,6 +101,12 @@ export default function Survey() {
   const set = (key, value) => {
     setForm({ ...form, [key]: value })
     setErrors({ ...errors, [key]: undefined })
+  }
+
+  const restoreLastSurvey = () => {
+    if (!lastSurvey) return
+    setForm({ ...emptyForm, ...lastSurvey })
+    setErrors({})
   }
 
   // A required field bound to the form
@@ -120,6 +136,7 @@ export default function Survey() {
         number, animalId: animal.id, animalName: animal.name, name: form.name, email: form.email,
         notifyCalendar: form.notifyCalendar, submittedAt: new Date().toISOString(), status: STATUS.pending,
       },
+      lastSurvey: form,
       walk: null,
       settings: { ...s.settings, walk: form.notifyCalendar },
     }))
@@ -181,6 +198,16 @@ export default function Survey() {
         >
           {step === 0 && (
             <>
+              {lastSurvey && (
+                <InfoBox title="Masz zapisane dane z poprzedniej ankiety">
+                  <div className="row-between">
+                    <p>Możesz przywrócić swoje wcześniejsze odpowiedzi, żeby nie wpisywać wszystkiego od nowa.</p>
+                    <Button small variant="secondary" onClick={restoreLastSurvey}>
+                      Przywróć dane
+                    </Button>
+                  </div>
+                </InfoBox>
+              )}
               <div className="grid-2">
                 {field('name', 'Imię i nazwisko', { autoComplete: 'name', placeholder: 'Np. Marta Nowak' })}
                 {field('email', 'Adres e-mail', {

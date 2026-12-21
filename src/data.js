@@ -25,6 +25,12 @@ export const animals = [
     temperament: 'Przyjazna, aktywna', needs: 'Spokojny kącik w domu', activity: 'srednia', maxHoursAlone: 8,
     description: 'Nela to towarzyska kotka gotowa do zamieszkania z nowymi opiekunami.',
   },
+  {
+    id: 'burek', name: 'Burek', image: '/animals/reks.png', species: 'pies', size: 'sredni', age: '4 lata',
+    children: 'tak', otherAnimals: 'tak', status: 'Adoptowany', available: false, adopted: true,
+    temperament: 'Wesoły, przyjazny', needs: 'Kochający dom (znaleziony!)', activity: 'srednia', maxHoursAlone: 6,
+    description: 'Burek znalazł już swoją nową rodzinę i mieszka w domu z ogrodem.',
+  },
 ]
 
 export const fundraisers = [
@@ -49,7 +55,7 @@ export const findFundraiser = (id) => fundraisers.find((fundraiser) => fundraise
 export const sizeLabel = { maly: 'Mały', sredni: 'Średni', duzy: 'Duży' }
 export const yesNo = (value) => (value === 'tak' ? 'Tak' : 'Nie')
 export const petMeta = (a) => `${a.species === 'kot' ? 'Kot' : 'Pies'} · ${sizeLabel[a.size]} · ${a.age}`
-export const animalTone = (a) => (a.available ? 'mint' : 'alert')
+export const animalTone = (a) => (a.adopted ? 'gray' : a.available ? 'mint' : 'alert')
 
 // Fundraisers: demo donations from the store are added to the starting amount
 export const money = (value) => `${value.toLocaleString('pl-PL')} zł`

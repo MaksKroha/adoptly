@@ -15,6 +15,19 @@ export default function Matching() {
   const valid = questions.every(([key]) => answers[key])
   const last = step === STEPS.length - 1
 
+  const choose = (key, value) => {
+    const updated = { ...answers, [key]: value }
+    setAnswers(updated)
+    update({ matching: updated })
+  }
+
+  const clearAnswers = () => {
+    setAnswers({})
+    setTouched({})
+    setStep(0)
+    update({ matching: null })
+  }
+
   const next = () => {
     if (!last) return setStep(step + 1)
     update({ matching: answers })
@@ -36,14 +49,19 @@ export default function Matching() {
         <Steps steps={STEPS} current={step} />
         <FormCard
           title={STEPS[step]}
-          subtitle={`Etap ${step + 1} z 4 · Odpowiedzi zostają tylko w tej karcie przeglądarki.`}
+          subtitle={`Etap ${step + 1} z 4 · Twoje odpowiedzi zapisują się automatycznie.`}
           footer={
             <>
-              {step === 0 ? (
-                <Button to="/zwierzeta" variant="secondary">Anuluj</Button>
-              ) : (
-                <Button variant="secondary" onClick={() => setStep(step - 1)}>Wróć</Button>
-              )}
+              <div className="row">
+                {step === 0 ? (
+                  <Button to="/zwierzeta" variant="secondary">Anuluj</Button>
+                ) : (
+                  <Button variant="secondary" onClick={() => setStep(step - 1)}>Wróć</Button>
+                )}
+                {Object.keys(answers).length > 0 && (
+                  <Button variant="secondary" onClick={clearAnswers}>Wyczyść odpowiedzi</Button>
+                )}
+              </div>
               {valid ? (
                 <Button onClick={next}>{last ? 'Pokaż dopasowania' : 'Dalej'}</Button>
               ) : (
@@ -67,7 +85,7 @@ export default function Matching() {
                     name={key}
                     label={text}
                     checked={answers[key] === value}
-                    onChange={() => setAnswers({ ...answers, [key]: value })}
+                    onChange={() => choose(key, value)}
                   />
                 ))}
               </div>

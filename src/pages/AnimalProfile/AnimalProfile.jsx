@@ -23,7 +23,10 @@ export default function AnimalProfile() {
 
   let notice = null
   let mainAction = <Button to={`/ankieta/${id}`} full>Wypełnij ankietę przedadopcyjną</Button>
-  if (!animal.available) {
+  if (animal.adopted) {
+    notice = `${animal.name} został już adoptowany i znalazł nowy dom. Dziękujemy za zainteresowanie!`
+    mainAction = <Button disabled full>Już adoptowany</Button>
+  } else if (!animal.available) {
     notice = 'Ten podopieczny czeka na zakończenie badań. Wniosek adopcyjny jest obecnie niedostępny.'
     mainAction = <Button disabled full>Adopcja obecnie niedostępna</Button>
   } else if (hasApplication) {

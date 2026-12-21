@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { Button, Card, CompareTray, MatchDetails, MessageCard, PageHeader, PetCard, Tag } from '../../components'
+import { Button, Card, CompareTray, MatchDetails, MessageCard, Notice, PageHeader, PetCard, Tag } from '../../components'
 import { animals, animalTone, findAnimal, petMeta } from '../../data.js'
 import { useStore } from '../../store.jsx'
 import { answerLabel, scoreAnimal } from '../Matching/questions.js'
@@ -55,6 +55,11 @@ export default function MatchResults() {
       compareDisabled={!comparison.includes(a.id) && comparison.length === 2}
       onCompare={() => toggleCompare(a.id)}
     >
+      {a.adopted && (
+        <Notice tone="warning">
+          {a.name} znalazł już nowy dom i został adoptowany. Zobacz podobne zwierzęta dostępne powyżej.
+        </Notice>
+      )}
       <MatchDetails score={percent} matches={matches} warnings={warnings} />
     </PetCard>
   )
@@ -96,7 +101,7 @@ export default function MatchResults() {
             )}
             {unavailable.length > 0 && (
               <>
-                <h2 className="section-title">Obecnie niedostępne</h2>
+                <h2 className="section-title">Obecnie niedostępne / Adoptowane</h2>
                 <div className="grid-2">{unavailable.map(card)}</div>
               </>
             )}
