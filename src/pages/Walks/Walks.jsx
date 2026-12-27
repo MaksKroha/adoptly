@@ -131,7 +131,7 @@ export default function Walks() {
       >
         <AnimalBox image={findAnimal(walk.animalId).image} name={walk.animalName} />
         <WalkRows walk={walk} />
-        <Notice>Tryb demonstracyjny: rezerwacja jest zapisana tylko w tej przeglądarce.</Notice>
+        <Notice>Wybierz dogodny dzień, godzinę oraz liczbę osób na spacer zapoznawczy.</Notice>
         {cancelling && (
           <Modal
             title="Odwołać spacer?"

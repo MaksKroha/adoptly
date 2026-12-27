@@ -2,12 +2,18 @@ import { useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 import { Button, Notice, PageHeader, SummaryCard } from '../../components'
 import { animalTone, findAnimal, sizeLabel, yesNo } from '../../data.js'
-import { STATUS, useStore } from '../../store.jsx'
+import { isActiveStatus, STATUS, useStore } from '../../store.jsx'
 import NotFound from '../NotFound'
 
 export default function AnimalProfile() {
   const { id } = useParams()
-  const { application, addRecentlyViewed } = useStore()
+  const {
+    application,
+    applications = [],
+    surveyDrafts = {},
+    clearSurveyDraft,
+    addRecentlyViewed,
+  } = useStore()
   const animal = findAnimal(id)
 
   useEffect(() => {
@@ -18,20 +24,35 @@ export default function AnimalProfile() {
 
   if (!animal) return <NotFound />
 
-  // A rejected application does not block a new one
-  const hasApplication = application && application.status !== STATUS.rejected
+  const isAdopted =
+    animal.adopted ||
+    applications.some((app) => app.animalId === id && app.status === STATUS.adopted)
+
+  const hasActiveApplication = application && isActiveStatus(application.status)
+  const draft = surveyDrafts[id]
 
   let notice = null
   let mainAction = <Button to={`/ankieta/${id}`} full>Wypełnij ankietę przedadopcyjną</Button>
-  if (animal.adopted) {
+
+  if (isAdopted) {
     notice = `${animal.name} został już adoptowany i znalazł nowy dom. Dziękujemy za zainteresowanie!`
     mainAction = <Button disabled full>Już adoptowany</Button>
   } else if (!animal.available) {
     notice = 'Ten podopieczny czeka na zakończenie badań. Wniosek adopcyjny jest obecnie niedostępny.'
     mainAction = <Button disabled full>Adopcja obecnie niedostępna</Button>
-  } else if (hasApplication) {
+  } else if (hasActiveApplication) {
     notice = 'Na koncie jest już jeden aktywny wniosek. Kolejnego nie można rozpocząć.'
     mainAction = <Button to="/moje-konto" variant="secondary" full>Zobacz aktywny wniosek</Button>
+  } else if (draft) {
+    notice = `Masz rozpoczętą ankietę dla ${animal.name} (etap ${draft.step + 1} z 4). Możesz ją kontynuować albo usunąć szkic.`
+    mainAction = (
+      <>
+        <Button to={`/ankieta/${id}`} full>Kontynuuj ankietę</Button>
+        <Button variant="secondary" full onClick={() => clearSurveyDraft(id)}>
+          Anuluj szkic i zacznij od nowa
+        </Button>
+      </>
+    )
   }
 
   return (
@@ -44,8 +65,8 @@ export default function AnimalProfile() {
       <div className="detail-grid">
         <img className="detail-photo" src={animal.image} alt={`Ilustracja zwierzęcia ${animal.name}`} />
         <SummaryCard
-          tag={animal.status}
-          tagTone={animalTone(animal)}
+          tag={isAdopted ? 'Adoptowany' : animal.status}
+          tagTone={isAdopted ? 'gray' : animalTone(animal)}
           title="Informacje o zwierzęciu"
           description={animal.description}
           rows={[

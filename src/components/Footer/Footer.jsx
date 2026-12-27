@@ -7,13 +7,15 @@ export default function Footer({ onReset }) {
       <div className="container footer-inner">
         <div>
           <Logo small />
-          <p>Prototyp komputerowy do testów użyteczności</p>
+          <p>Łączymy zwierzęta z nowymi, kochającymi domami.</p>
         </div>
         <div className="footer-actions">
-          <span>Dane wyłącznie demonstracyjne</span>
-          <button type="button" className="footer-reset" onClick={onReset}>
-            Reset dla kolejnego testu
-          </button>
+          <span>© {new Date().getFullYear()} Adoptly</span>
+          {onReset && (
+            <button type="button" className="footer-reset" onClick={onReset}>
+              Wyczyść zapisane dane
+            </button>
+          )}
         </div>
       </div>
     </footer>

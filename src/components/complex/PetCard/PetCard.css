@@ -1,3 +1,15 @@
+.pet-card {
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.pet-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(17, 57, 46, 0.12);
+  border-color: var(--pine);
+}
+
 .pet-card-image {
   width: 100%;
   aspect-ratio: 290 / 173;
@@ -29,6 +41,14 @@
   text-decoration: none;
 }
 
+/* Rozciąga link tytułu na całą kartę */
+.pet-card-head a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
 .pet-card-body > p {
   margin: 0;
   color: var(--muted);
@@ -36,6 +56,8 @@
 }
 
 .pet-card-compare {
+  position: relative;
+  z-index: 2;
   padding: 10px;
   border-radius: 10px;
   background: var(--mint);

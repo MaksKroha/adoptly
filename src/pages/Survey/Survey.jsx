@@ -1,10 +1,19 @@
-import { useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
 import {
-  Button, Checkbox, DetailRow, FormCard, FormField, InfoBox, MessageCard, Notice, PageHeader, Steps,
+  Button,
+  Checkbox,
+  DetailRow,
+  FormCard,
+  FormField,
+  InfoBox,
+  MessageCard,
+  Modal,
+  PageHeader,
+  Steps,
 } from '../../components'
 import { findAnimal } from '../../data.js'
-import { STATUS, useStore } from '../../store.jsx'
+import { isActiveStatus, STATUS, useStore } from '../../store.jsx'
 import NotFound from '../NotFound'
 
 const STEPS = ['O Tobie', 'Warunki', 'Załączniki', 'Podsumowanie']
@@ -30,19 +39,48 @@ function validate(step, f) {
     if (f.children === 'tak' && !f.childrenAge) errors.childrenAge = 'Wybierz grupę wiekową.'
     if (f.otherPets === 'tak' && !f.otherPetsDetails.trim()) errors.otherPetsDetails = 'Opisz pozostałe zwierzęta.'
   }
-  if (step === 2 && !f.photo) errors.photo = 'Dodaj zdjęcie lub skorzystaj z materiału przykładowego.'
+  if (step === 2 && !f.photo) errors.photo = 'Dodaj zdjęcie lub skorzystaj z przykładowego.'
   return errors
 }
 
+const hasAnyInput = (form) =>
+  Object.entries(form).some(([key, value]) => key !== 'notifyCalendar' && Boolean(value))
+
 export default function Survey() {
   const { id } = useParams()
-  const { application, lastSurvey, update, notify } = useStore()
-  const [step, setStep] = useState(0)
-  const [form, setForm] = useState(emptyForm)
-  const [errors, setErrors] = useState({})
-  const [sent, setSent] = useState(false)
+  const navigate = useNavigate()
+  const {
+    application,
+    applications = [],
+    lastSurvey,
+    surveyDrafts = {},
+    saveSurveyDraft,
+    clearSurveyDraft,
+    update,
+    notify,
+  } = useStore()
 
   const animal = findAnimal(id)
+  const existingDraft = surveyDrafts[id]
+
+  const [step, setStep] = useState(existingDraft?.step ?? 0)
+  const [form, setForm] = useState(existingDraft?.form ? { ...emptyForm, ...existingDraft.form } : emptyForm)
+  const [errors, setErrors] = useState({})
+  const [sent, setSent] = useState(false)
+  const [confirmOpen, setConfirmOpen] = useState(false)
+
+  // Automatycznie zapisuj szkic, dopóki wniosek nie został wysłany
+  useEffect(() => {
+    if (!animal || sent) return
+    if (hasAnyInput(form) || step > 0) {
+      saveSurveyDraft(animal.id, {
+        animalName: animal.name,
+        step,
+        form,
+      })
+    }
+  }, [step, form, animal?.id, sent])
+
   if (!animal) return <NotFound />
 
   if (sent) {
@@ -50,14 +88,10 @@ export default function Survey() {
       <div className="narrow">
         <MessageCard
           icon="✓"
-          title="Wniosek został zapisany"
+          title="Wniosek został wysłany"
           actions={<Button to="/moje-konto">Zobacz status wniosku</Button>}
-          note="Nie wysłano żadnych danych do schroniska. Jest to zapis lokalny w przeglądarce."
         >
-          <p>
-            Wysłanie w prototypie zakończyło się powodzeniem. Możesz sprawdzić jego numer i demonstracyjny status w
-            swoim koncie.
-          </p>
+          <p>Dziękujemy za złożenie ankiety przedadopcyjnej. Możesz sprawdzić jej aktualny status w swoim koncie.</p>
           <InfoBox title="Potwierdzenie">
             <div>
               <DetailRow label="Numer wniosku">{application.number}</DetailRow>
@@ -65,18 +99,38 @@ export default function Survey() {
               <DetailRow label="Status">{application.status}</DetailRow>
             </div>
           </InfoBox>
-          <InfoBox title="Na przyszłość">
-            <p>
-              Twoje odpowiedzi zostały lokalnie zapamiętane. Gdybyś kiedyś musiał wypełnić ankietę ponownie, możesz
-              przywrócić je jednym kliknięciem na pierwszym etapie formularza.
-            </p>
-          </InfoBox>
         </MessageCard>
       </div>
     )
   }
 
-  if (!animal.available || (application && application.status !== STATUS.rejected)) {
+  const hasActiveApplication = application && isActiveStatus(application.status)
+
+  const isAdopted =
+    animal.adopted ||
+    applications.some((app) => app.animalId === id && app.status === STATUS.adopted)
+
+  if (isAdopted || !animal.available || hasActiveApplication) {
+    return (
+      <div className="narrow">
+        {isAdopted ? (
+          <MessageCard title="Zwierzę zostało już adoptowane" actions={<Button to="/zwierzeta">Wróć do katalogu</Button>}>
+            <p>{animal.name} znalazł już nowy dom i ankieta nie jest już aktywna.</p>
+          </MessageCard>
+        ) : animal.available ? (
+          <MessageCard title="Masz już aktywny wniosek" actions={<Button to="/moje-konto">Przejdź do mojego konta</Button>}>
+            <p>W jednym czasie można mieć tylko jeden aktywny wniosek adopcyjny. Sprawdź jego status w swoim panelu.</p>
+          </MessageCard>
+        ) : (
+          <MessageCard title="Wniosek niedostępny" actions={<Button to="/zwierzeta">Wróć do katalogu</Button>}>
+            <p>{animal.name} przechodzi obecnie badania weterynaryjne.</p>
+          </MessageCard>
+        )}
+      </div>
+    )
+  }
+
+  if (!animal.available || hasActiveApplication) {
     return (
       <div className="narrow">
         {animal.adopted ? (
@@ -85,13 +139,11 @@ export default function Survey() {
           </MessageCard>
         ) : animal.available ? (
           <MessageCard title="Masz już aktywny wniosek" actions={<Button to="/moje-konto">Przejdź do mojego konta</Button>}>
-            <p>
-              W obecnym procesie można mieć jeden aktywny wniosek adopcyjny. Sprawdź jego status w swoim panelu.
-            </p>
+            <p>W jednym czasie można mieć tylko jeden aktywny wniosek adopcyjny. Sprawdź jego status w swoim panelu.</p>
           </MessageCard>
         ) : (
           <MessageCard title="Wniosek niedostępny" actions={<Button to="/zwierzeta">Wróć do katalogu</Button>}>
-            <p>{animal.name} czeka na badania.</p>
+            <p>{animal.name} przechodzi obecnie badania weterynaryjne.</p>
           </MessageCard>
         )}
       </div>
@@ -109,7 +161,13 @@ export default function Survey() {
     setErrors({})
   }
 
-  // A required field bound to the form
+  const resetDraft = () => {
+    clearSurveyDraft(animal.id)
+    setForm(emptyForm)
+    setStep(0)
+    setErrors({})
+  }
+
   const field = (key, label, props) => (
     <FormField
       label={label}
@@ -128,22 +186,65 @@ export default function Survey() {
   }
 
   const submit = () => {
-    // A new application can only replace a rejected one, so the number goes up by one
-    const count = application ? Number(application.number.slice(-3)) : 0
-    const number = `ADP-DEMO-${String(count + 1).padStart(3, '0')}`
-    update((s) => ({
-      application: {
-        number, animalId: animal.id, animalName: animal.name, name: form.name, email: form.email,
-        notifyCalendar: form.notifyCalendar, submittedAt: new Date().toISOString(), status: STATUS.pending,
-      },
-      lastSurvey: form,
-      walk: null,
-      settings: { ...s.settings, walk: form.notifyCalendar },
-    }))
+    const count = applications.length || (application ? Number(application.number.slice(-3)) : 0)
+    const number = `ADP-${String(count + 1).padStart(3, '0')}`
+
+    // Losowy status wniosku: 45% Zaakceptowany, 30% Odrzucony, 25% W trakcie rozpatrywania
+    const roll = Math.random()
+    let status = STATUS.pending
+    let reason = ''
+    if (roll < 0.45) {
+      status = STATUS.accepted
+    } else if (roll < 0.75) {
+      status = STATUS.rejected
+      const reasons = [
+        'Niewystarczające warunki mieszkaniowe dla psa o dużej aktywności.',
+        'Zbyt długi czas spędzany przez zwierzę samotnie w domu.',
+        'Wybrano inną rodzinę, która wcześniej złożyła wniosek dla tego podopiecznego.',
+      ]
+      reason = reasons[Math.floor(Math.random() * reasons.length)]
+    }
+
+    const newApp = {
+      number,
+      animalId: animal.id,
+      animalName: animal.name,
+      name: form.name,
+      email: form.email,
+      notifyCalendar: form.notifyCalendar,
+      submittedAt: new Date().toISOString(),
+      status,
+      reason,
+    }
+
+    update((s) => {
+      const nextDrafts = { ...(s.surveyDrafts || {}) }
+      delete nextDrafts[animal.id]
+      return {
+        application: newApp,
+        applications: [newApp, ...(s.applications || [])],
+        surveyDrafts: nextDrafts,
+        lastSurvey: form,
+        walk: null,
+        settings: { ...s.settings, walk: form.notifyCalendar },
+      }
+    })
+
+    const notifText =
+      status === STATUS.accepted
+        ? `Wniosek ${number} (${animal.name}) został zaakceptowany! Możesz teraz zarezerwować spacer zapoznawczy.`
+        : status === STATUS.rejected
+          ? `Wniosek ${number} (${animal.name}) został odrzucony. Powód: ${reason}`
+          : `Wniosek ${number} (${animal.name}) czeka na decyzję schroniska.`
+
     notify(
-      'application', '✎', 'Wniosek wysłany',
-      `Wniosek ${number} dotyczący zwierzęcia ${animal.name} czeka na decyzję schroniska.`, '/moje-konto'
+      'application',
+      status === STATUS.accepted ? '✓' : status === STATUS.rejected ? '✕' : '✎',
+      status,
+      notifText,
+      '/moje-konto'
     )
+    setConfirmOpen(false)
     setSent(true)
   }
 
@@ -177,7 +278,7 @@ export default function Survey() {
           title={STEPS[step]}
           subtitle={
             <>
-              Etap {step + 1} z 4 · {animal.name}
+              Etap {step + 1} z 4 · {animal.name} · Postęp zapisuje się automatycznie
               {step < 3 && (
                 <>
                   {' '}· Pola oznaczone <span className="required">*</span> są wymagane
@@ -187,18 +288,33 @@ export default function Survey() {
           }
           footer={
             <>
-              {step === 0 ? (
-                <Button to={`/zwierzeta/${id}`} variant="secondary">Anuluj</Button>
+              <div className="row">
+                {step === 0 ? (
+                  <Button variant="secondary" onClick={() => navigate(`/zwierzeta/${id}`)}>
+                    Wyjdź i dokończ później
+                  </Button>
+                ) : (
+                  <Button variant="secondary" onClick={() => setStep(step - 1)}>
+                    Wróć
+                  </Button>
+                )}
+                {(hasAnyInput(form) || step > 0) && (
+                  <Button variant="secondary" onClick={resetDraft}>
+                    Anuluj i zacznij od nowa
+                  </Button>
+                )}
+              </div>
+              {step === 3 ? (
+                <Button onClick={() => setConfirmOpen(true)}>Wyślij wniosek</Button>
               ) : (
-                <Button variant="secondary" onClick={() => setStep(step - 1)}>Wróć</Button>
+                <Button onClick={next}>Dalej</Button>
               )}
-              {step === 3 ? <Button onClick={submit}>Wyślij wniosek</Button> : <Button onClick={next}>Dalej</Button>}
             </>
           }
         >
           {step === 0 && (
             <>
-              {lastSurvey && (
+              {lastSurvey && !hasAnyInput(form) && (
                 <InfoBox title="Masz zapisane dane z poprzedniej ankiety">
                   <div className="row-between">
                     <p>Możesz przywrócić swoje wcześniejsze odpowiedzi, żeby nie wpisywać wszystkiego od nowa.</p>
@@ -215,7 +331,7 @@ export default function Survey() {
                 })}
               </div>
               <InfoBox title="Po co te informacje?">
-                <p>Dane służą wyłącznie do demonstracyjnego wniosku. Nie są przesyłane do schroniska ani serwera.</p>
+                <p>Twoje dane ułatwiają schronisku kontakt i dobranie najlepszego terminu rozmowy oraz spaceru.</p>
               </InfoBox>
             </>
           )}
@@ -243,10 +359,7 @@ export default function Survey() {
           {step === 2 && (
             <>
               <InfoBox title="Zdjęcie warunków domowych">
-                <p>
-                  Dodaj przykładowe zdjęcie albo użyj gotowego pliku demonstracyjnego. Nie wysyłamy zdjęć do żadnego
-                  serwera.
-                </p>
+                <p>Dodaj zdjęcie miejsca, w którym zamieszka zwierzak, albo użyj przykładowego zdjęcia.</p>
               </InfoBox>
               <FormField
                 label="Dodaj zdjęcie"
@@ -254,18 +367,16 @@ export default function Survey() {
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
                 onChange={(e) => e.target.files[0] && set('photo', e.target.files[0].name)}
-                hint="Format JPG, PNG lub WEBP, maksymalnie 5 MB. Podczas testów można skorzystać z przycisku poniżej."
+                hint="Format JPG, PNG lub WEBP, maksymalnie 5 MB."
                 error={errors.photo}
               />
-              <Button variant="secondary" onClick={() => set('photo', 'Zdjęcie przykładowe, demonstracja')}>
-                Użyj przykładowego zdjęcia w teście
+              <Button variant="secondary" onClick={() => set('photo', 'Przykładowe zdjęcie mieszkania')}>
+                Użyj przykładowego zdjęcia
               </Button>
               {form.photo && (
                 <InfoBox>
                   <div className="row-between">
-                    <p>
-                      <strong>Dodane materiały:</strong> {form.photo}
-                    </p>
+                    <p><strong>Dodane materiały:</strong> {form.photo}</p>
                     <Button small variant="secondary" onClick={() => set('photo', '')}>Usuń</Button>
                   </div>
                 </InfoBox>
@@ -285,19 +396,32 @@ export default function Survey() {
               </InfoBox>
               <div>
                 {summary.map(([label, value]) => (
-                  <DetailRow key={label} label={label}>
-                    {value || 'Brak'}
-                  </DetailRow>
+                  <DetailRow key={label} label={label}>{value || 'Brak'}</DetailRow>
                 ))}
               </div>
-              <Notice tone="warning">
-                Kliknięcie „Wyślij wniosek” zapisze tylko demonstracyjny status w tej przeglądarce. Nie stanowi
-                rzeczywistego wniosku adopcyjnego.
-              </Notice>
             </>
           )}
         </FormCard>
       </div>
+
+      {confirmOpen && (
+        <Modal
+          title="Czy na pewno chcesz wysłać wniosek?"
+          onClose={() => setConfirmOpen(false)}
+          actions={
+            <>
+              <Button variant="secondary" onClick={() => setConfirmOpen(false)}>
+                Wróć do sprawdzenia
+              </Button>
+              <Button onClick={submit}>Tak, wyślij wniosek</Button>
+            </>
+          }
+        >
+          <p>
+            Po wysłaniu wniosek dotyczący zwierzęcia <strong>{animal.name}</strong> trafi do schroniska do rozpatrzenia.
+          </p>
+        </Modal>
+      )}
     </>
   )
 }

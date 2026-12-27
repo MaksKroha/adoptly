@@ -1,6 +1,17 @@
 .fundraiser-card {
   display: flex;
   flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.fundraiser-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(17, 57, 46, 0.08);
+}
+
+.fundraiser-goal-reached {
+  border: 2px solid #2e8b6f;
+  background: linear-gradient(180deg, #f3fbf7 0%, #ffffff 55%);
 }
 
 .fundraiser-card-image {
@@ -17,6 +28,12 @@
   align-items: flex-start;
   gap: 12px;
   padding: 20px;
+}
+
+.fundraiser-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .fundraiser-card-body h3 {

@@ -169,6 +169,27 @@ Also: demo data for fundraisers, the simulated payment flow (amount buttons, BLI
 - **Language:** all user-facing copy is in Polish. Mark simulated actions as demo mode ("tryb demonstracyjny"), as the Figma screens do.
 - **Layout:** desktop first (Figma frames are 1440 px wide), but every screen must still work at phone width.
 
+## Recent updates
+
+The application has been refined from a usability-testing demo into a realistic, production-style adoption flow:
+
+- **No demo/prototype copy:** removed simulation and "tryb demonstracyjny" notices from the home page, footer, payment, survey, account, notifications, fundraiser details, and walk booking screens, and removed the manual `TestPanel` moderator box.
+- **Persistent state & drafts (`store.jsx`):**
+  - `recentlyViewed`: stores up to 4 recently opened animal profiles shown on the home page.
+  - `matching`: auto-saves answers as the user progresses through the matching wizard (with a clear/reset option).
+  - `surveyDrafts`: auto-saves pre-adoption survey progress per animal, allowing users to exit and resume from the animal profile or **Moje konto**, or discard the draft.
+  - `lastSurvey`: remembers the last submitted survey so returning applicants can restore their data in one click.
+  - `applications`: stores full application history, always sorted with active applications on top and closed ones (`Odrzucony`, `Wycofany`, `Adoptowany`) in **Archiwum wniosków**.
+- **Dynamic adoption workflow:**
+  - Pre-adoption survey includes a confirmation modal before submission and a sample-photo shortcut.
+  - Submitting a survey assigns a randomized status (`Zaakceptowany`, `Odrzucony` with a reason, or `W trakcie rozpatrywania`), and completing a booked walk triggers a randomized final adoption decision.
+  - Adopted animals (both static like Burek and dynamically adopted ones like Reks) are marked as `Adoptowany` on their profile and blocked from new applications.
+  - Active applications can be withdrawn via a confirmation modal (which also cancels any booked walk).
+- **Notifications:** added category filters (`Wszystkie`, `Tylko wnioski`, `Spacery`, `Wpłaty`), distinct color-coded cards/borders/icons per outcome (green for accepted/adopted, red for rejected/withdrawn/cancelled, peach for pending/walks, gray for donations), and removed link underlines.
+- **Fundraisers:** `FundraiserCard` and `FundraiserProgress` highlight campaigns that reach or exceed 100% of their goal (green border, badge, surplus amount) while still allowing donations, and fix progress bar width and label spacing.
+- **UI & RWD:** stretched-link hover lift on `PetCard` (keeping the *Porównaj* checkbox independent) and improved responsive layout rules in `index.css`.
+
+
 ## Colors
 
 `colors.css`  holds every color used in the prototype, defined as CSS variables on `:root`. It is imported once in `main.jsx`, so every component can use the variables, e.g. `color: var(--pine);`.

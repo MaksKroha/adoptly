@@ -5,11 +5,16 @@ import FundraiserProgress from '../FundraiserProgress/FundraiserProgress.jsx'
 import './FundraiserCard.css'
 
 export default function FundraiserCard({ image, tag, tagTone, title, description, collected, goal, to }) {
+  const isGoalReached = collected >= goal
+
   return (
-    <Card flush className="fundraiser-card">
+    <Card flush className={isGoalReached ? 'fundraiser-card fundraiser-goal-reached' : 'fundraiser-card'}>
       <img className="fundraiser-card-image" src={image} alt="" />
       <div className="fundraiser-card-body">
-        <Tag tone={tagTone}>{tag}</Tag>
+        <div className="fundraiser-card-tags">
+          <Tag tone={tagTone}>{tag}</Tag>
+          {isGoalReached && <Tag tone="mint">🎉 Cel osiągnięty</Tag>}
+        </div>
         <h3>{title}</h3>
         <p>{description}</p>
         <FundraiserProgress collected={collected} goal={goal} />

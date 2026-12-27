@@ -83,12 +83,7 @@ export default function Home() {
           </div>
         )}
 
-        <InfoBox>
-          <p>
-            <strong>Etap projektu:</strong> to interaktywny prototyp niskiej wierności. Płatności, wysyłka ankiety,
-            decyzje schroniska, rezerwacje spacerów i powiadomienia działają wyłącznie w trybie demonstracyjnym.
-          </p>
-        </InfoBox>
+       
       </section>
     </>
   )

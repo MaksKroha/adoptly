@@ -1,26 +1,52 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 
-// Shared demo state, saved in localStorage so it survives a refresh; "Reset dla kolejnego testu" clears it
-const STORAGE_KEY = 'adoptly-demo'
+const STORAGE_KEY = 'adoptly-app-state'
 
-export const STATUS = { pending: 'W trakcie rozpatrywania', accepted: 'Zaakceptowany', rejected: 'Odrzucony' }
-export const statusTone = { [STATUS.pending]: 'peach', [STATUS.accepted]: 'mint', [STATUS.rejected]: 'alert' }
+export const STATUS = {
+  pending: 'W trakcie rozpatrywania',
+  accepted: 'Zaakceptowany',
+  adopted: 'Adoptowany',
+  rejected: 'Odrzucony',
+  withdrawn: 'Wycofany',
+}
+
+export const statusTone = {
+  [STATUS.pending]: 'peach',
+  [STATUS.accepted]: 'mint',
+  [STATUS.adopted]: 'mint',
+  [STATUS.rejected]: 'alert',
+  [STATUS.withdrawn]: 'alert',
+}
+
+export const isActiveStatus = (status) =>
+  status === STATUS.pending || status === STATUS.accepted
 
 const initialState = {
-  application: null, // { number, animalId, animalName, name, email, notifyCalendar, submittedAt, status }
-  lastSurvey: null, // saved copy of the last submitted survey form so it can be restored
-  notifications: [], // { id, type, icon, title, body, link, date, read, email }
+  application: null, 
+  applications: [], 
+  lastSurvey: null, 
+  surveyDrafts: {}, 
+  notifications: [],
   settings: { email: false, application: true, walk: true, payment: true },
-  donations: {}, // { fundraiserId: total demo amount }
-  walk: null, // { animalId, animalName, date, time, people }
-  comparison: [], // ids of up to two animals
-  matching: null, // answers from the matching wizard
-  recentlyViewed: [], // ids of up to 4 recently viewed animals
+  donations: {},
+  walk: null,
+  comparison: [],
+  matching: null,
+  recentlyViewed: [],
 }
 
 function load() {
   try {
-    return { ...initialState, ...JSON.parse(localStorage.getItem(STORAGE_KEY)) }
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY))
+    if (!parsed) return initialState
+    const merged = { ...initialState, ...parsed }
+    if (!Array.isArray(merged.applications)) {
+      merged.applications = merged.application ? [merged.application] : []
+    }
+    if (!merged.surveyDrafts || typeof merged.surveyDrafts !== 'object') {
+      merged.surveyDrafts = {}
+    }
+    return merged
   } catch {
     return initialState
   }
@@ -35,23 +61,31 @@ export function StoreProvider({ children }) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
   }, [state])
 
-  // patch: an object, or a function (state) => object, merged into the state
-  const update = (patch) => setState((s) => ({ ...s, ...(typeof patch === 'function' ? patch(s) : patch) }))
+  const update = (patch) =>
+    setState((s) => ({ ...s, ...(typeof patch === 'function' ? patch(s) : patch) }))
 
-  // type: application | walk | payment; skipped when the user turned that type off
   const notify = (type, icon, title, body, link) =>
     update((s) => {
       if (!s.settings[type]) return {}
       const notification = {
-        id: Date.now() + Math.random(), type, icon, title, body, link,
-        date: new Date().toISOString(), read: false, email: s.settings.email,
+        id: Date.now() + Math.random(),
+        type,
+        icon,
+        title,
+        body,
+        link,
+        date: new Date().toISOString(),
+        read: false,
+        email: s.settings.email,
       }
       return { notifications: [notification, ...s.notifications] }
     })
 
   const toggleCompare = (id) =>
     update((s) => ({
-      comparison: s.comparison.includes(id) ? s.comparison.filter((x) => x !== id) : [...s.comparison, id],
+      comparison: s.comparison.includes(id)
+        ? s.comparison.filter((x) => x !== id)
+        : [...s.comparison, id],
     }))
 
   const addRecentlyViewed = (id) =>
@@ -63,10 +97,40 @@ export function StoreProvider({ children }) {
       }
     })
 
+  const saveSurveyDraft = (animalId, draft) =>
+    update((s) => ({
+      surveyDrafts: {
+        ...(s.surveyDrafts || {}),
+        [animalId]: {
+          ...draft,
+          animalId,
+          updatedAt: new Date().toISOString(),
+        },
+      },
+    }))
+
+  const clearSurveyDraft = (animalId) =>
+    update((s) => {
+      const next = { ...(s.surveyDrafts || {}) }
+      delete next[animalId]
+      return { surveyDrafts: next }
+    })
+
   const reset = () => setState(initialState)
 
   return (
-    <StoreContext.Provider value={{ ...state, update, notify, toggleCompare, addRecentlyViewed, reset }}>
+    <StoreContext.Provider
+      value={{
+        ...state,
+        update,
+        notify,
+        toggleCompare,
+        addRecentlyViewed,
+        saveSurveyDraft,
+        clearSurveyDraft,
+        reset,
+      }}
+    >
       {children}
     </StoreContext.Provider>
   )

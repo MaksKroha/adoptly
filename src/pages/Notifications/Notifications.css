@@ -1,22 +1,144 @@
-.notifications {
-  gap: 10px;
-  padding: 22px;
+.notification {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
-.notification-link {
+.notification-unread {
+  box-shadow: 0 4px 12px rgba(17, 57, 46, 0.06);
+}
+
+/* Wniosek zaakceptowany / Decyzja finalna: Adopcja */
+.notification--success {
+  border-left-color: #2e8b6f;
+  background: #f3fbf7;
+}
+.notification--success .notification-icon {
+  background: #d8f2e6;
+  color: #1c6b53;
+}
+
+/* Wniosek odrzucony / wycofany / spacer odwołany */
+.notification--error {
+  border-left-color: #c94a4a;
+  background: #fdf4f4;
+}
+.notification--error .notification-icon {
+  background: #f9dede;
+  color: #a63232;
+}
+
+/* Wniosek oczekujący */
+.notification--pending {
+  border-left-color: #d9824c;
+  background: #fff8f3;
+}
+.notification--pending .notification-icon {
+  background: #fde7d7;
+  color: #a85623;
+}
+
+/* Spacery */
+.notification--walk {
+  border-left-color: #d4945a;
+  background: #fffaf5;
+}
+.notification--walk .notification-icon {
+  background: #fae8d6;
+  color: #8f5724;
+}
+
+/* Zbiórki / wpłaty */
+.notification--payment {
+  border-left-color: #6b7d8a;
+  background: #f7f9fa;
+}
+.notification--payment .notification-icon {
+  background: #e6ecef;
+  color: #3f5261;
+}
+
+.notification-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--mint);
+  color: var(--pine);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.notification-body {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.notification-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.notification-body strong {
+  color: var(--pine);
+  font-size: 1rem;
+}
+
+.notification-body p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.94rem;
+}
+
+.notification-dot {
+  width: 10px;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: #e08d61;
+}
+
+.notifications {
+  gap: 12px;
+  padding: clamp(16px, 3vw, 22px);
+}
+
+.notifications-filters {
+  padding-bottom: 6px;
+}
+
+.notification-link,
+.notification-link * {
   color: inherit;
   text-decoration: none;
 }
 
+.notification-link {
+  display: block;
+}
+
 .notification-link:hover .notification {
-  background: var(--cream);
+  filter: brightness(0.98);
 }
 
 .notifications-empty {
   display: grid;
   justify-items: center;
   gap: 12px;
-  padding: 30px 10px;
+  padding: 28px 10px;
   text-align: center;
 }
 
@@ -26,6 +148,6 @@
 
 .notifications-settings-title {
   margin: 0;
-  font-size: clamp(1.8rem, 2.6vw, 2.34rem);
-  letter-spacing: -0.025em;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  letter-spacing: -0.02em;
 }

@@ -1,9 +1,26 @@
 import Tag from '../../Tag/Tag.jsx'
 import './NotificationItem.css'
 
-export default function NotificationItem({ icon, category, categoryTone, date, title, children, unread }) {
+export default function NotificationItem({
+  icon,
+  category,
+  categoryTone,
+  variant = 'default',
+  date,
+  title,
+  children,
+  unread,
+}) {
+  const classes = [
+    'notification',
+    `notification--${variant}`,
+    unread ? 'notification-unread' : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
+
   return (
-    <article className={unread ? 'notification notification-unread' : 'notification'}>
+    <article className={classes}>
       <span className="notification-icon" aria-hidden="true">
         {icon}
       </span>
